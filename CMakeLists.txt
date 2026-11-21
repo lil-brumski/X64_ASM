@@ -1,8 +1,13 @@
 cmake_minimum_required(VERSION 4.0)
 
+# set(CMAKE_CXX_MODULE_STD ON)
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+set(CMAKE_ENABLE_EXPORTS ON)
+set(CMAKE_CXX_SCAN_FOR_MODULES ON)
+
 project(LearnCMake 
         LANGUAGES C CXX ASM
-        VERSION 2026.10.21
+        VERSION 2026.11.21
         DESCRIPTION "For learning CMake, Git and Doxygen among other stuff"
         HOMEPAGE_URL "https://github.com/lil-brumski/X64_ASM.git"
         )
