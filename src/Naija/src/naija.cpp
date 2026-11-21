@@ -1,41 +1,30 @@
-#include <SFML/System.hpp>
-#include <SFML/Audio.hpp>
-#include <SFML/Graphics.hpp>
-#include <SFML/Network.hpp>
-#include <SFML/Window.hpp>
+#include "naijaboy.hpp"
+#include "naijaguy.hpp"
+#include "ui/oga.hpp"
+
+#include <QApplication>
+#include <QTranslator>
 
 #include <iostream>
 
-int main(){
-    sf::Window MyApplication( sf::VideoMode( 800, 600 ), "Naija: Brumski sha is the best", sf::Style::Titlebar | sf::Style::Close | sf::Style::Resize);
+import njm;
 
-    while( MyApplication.isOpen() ){ //1
-        sf::Event event;
+int main(int argc, char** argv){
+    QApplication app(argc, argv);
 
-        while( MyApplication.pollEvent(event) ) { //2
+    njm::Welcome w;
+    w.hello();
 
-            switch( event.type ){
-                case sf::Event::Closed:
-                MyApplication.close();
-                break;
+    NaijaGuy ng;
+    NaijaBoy nb;
 
-                case sf::Event::Resized:
-                std::cout << "Window size: {" << event.size.width << ", " << event.size.height << "}" << std::endl;
-                break;
+    QObject::connect(&nb, &NaijaBoy::doneIt, &ng, &NaijaGuy::doStuff);
+    nb.name("David Tamaratare Oghenebrume");
 
-                case sf::Event::MouseMoved:
-                std::cout << "Mouse position: {" << sf::Mouse::getPosition(MyApplication).x << ", " << sf::Mouse::getPosition(MyApplication).y << "}" << std::endl;
-                break;
+    QMainWindow* o = new Oga();
+    o->setWindowTitle("Naija");
+    // o->setWindowIcon()
+    o->show();
 
-                default:
-                if( sf::Mouse::isButtonPressed(sf::Mouse::Left)) std::cout << "Left mouse button is being pressed bro" << std::endl;
-                else if( sf::Mouse::isButtonPressed(sf::Mouse::Right)) std::cout << "Right mouse button is being pressed bro" << std::endl;
-                else if( sf::Mouse::isButtonPressed(sf::Mouse::Middle)) std::cout << "Middle mouse button is being pressed bro" << std::endl;
-                else std::cout << "Sup homie" << std::endl;
-            }
-        } //2
-
-    } //1
-
-    return EXIT_SUCCESS;
+    return app.exec();
 }
