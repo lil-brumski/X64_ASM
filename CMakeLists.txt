@@ -23,18 +23,10 @@ if(ENABLE_IPO)
 endif(ENABLE_IPO)
 
 include(FetchContent)
-FetchContent_Declare(
-    FTXUI
-    GIT_REPOSITORY https://github.com/ArthurSonzogni/FTXUI.git
-    GIT_TAG main
-    GIT_SHALLOW true
-)
-FetchContent_MakeAvailable(FTXUI)
 
 find_package(ZeroMQ REQUIRED COMPONENTS)
 find_package(cppzmq REQUIRED COMPONENTS)
 find_package(termcolor REQUIRED)
-find_package(Protobuf CONFIG REQUIRED)
 find_package(Slint CONFIG REQUIRED)
 find_package(PkgConfig REQUIRED)
 pkg_check_modules(FONTCONFIG REQUIRED fontconfig)
