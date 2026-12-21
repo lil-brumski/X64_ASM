@@ -5,7 +5,9 @@
 
 !*CMakeLists.txt
 *CMakePresets.json
+!*meson.build
 
+*.toml
 !*.md
 !*.MD
 !*.asm
