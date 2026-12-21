@@ -10,6 +10,8 @@ project(LearnCMake
 #My Project
 include(cmake/x64a.cmake)
 
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+
 if(ENABLE_IPO)
     include(CheckIPOSupported)
     check_ipo_supported(RESULT result OUTPUT output)
@@ -22,23 +24,23 @@ if(ENABLE_IPO)
 
 endif(ENABLE_IPO)
 
-include(FetchContent)
-FetchContent_Declare(
-    FTXUI
-    GIT_REPOSITORY https://github.com/ArthurSonzogni/FTXUI.git
-    GIT_TAG main
-    GIT_SHALLOW true
-)
-FetchContent_MakeAvailable(FTXUI)
+# include(FetchContent)
+# FetchContent_Declare(
+#     FTXUI
+#     GIT_REPOSITORY https://github.com/ArthurSonzogni/FTXUI.git
+#     GIT_TAG main
+#     GIT_SHALLOW true
+# )
+# FetchContent_MakeAvailable(FTXUI)
 
-find_package(ZeroMQ REQUIRED COMPONENTS)
-find_package(cppzmq REQUIRED COMPONENTS)
+find_package(ZeroMQ )
+find_package(cppzmq )
 find_package(termcolor REQUIRED)
 find_package(Protobuf CONFIG REQUIRED)
 find_package(Slint CONFIG REQUIRED)
 find_package(PkgConfig REQUIRED)
 pkg_check_modules(FONTCONFIG REQUIRED fontconfig)
-find_package(Qt6 REQUIRED COMPONENTS Core Gui Widgets)
+# find_package(Qt6 REQUIRED COMPONENTS Core Gui Widgets)
 find_package(OpenCV REQUIRED COMPONENTS core highgui imgproc imgcodecs videoio)
 find_package(SFML REQUIRED COMPONENTS system window graphics audio network )
 
@@ -90,24 +92,24 @@ configure_package_config_file(
 )
 
 
-include(GNUInstallDirs)
-install(
-    TARGETS LearnCMake_asm Learnplusplus #[[Brume99 Naija99 ]]
-    EXPORT LearnCMake
-    RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
-    LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
-    ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR}
-    FILE_SET HEADERS DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/LearnCMake
-)
-install(
-    EXPORT LearnCMake
-    DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/LearnCMake
-    NAMESPACE LearnCMake::
-)
-install(
-    FILES
-        ${CMAKE_CURRENT_BINARY_DIR}/LearnCMakeConfigVersion.cmake
-        ${CMAKE_CURRENT_BINARY_DIR}/LearnCMakeConfig.cmake
-    DESTINATION
-        ${CMAKE_INSTALL_LIBDIR}/cmake/LearnCMake
-)
+# include(GNUInstallDirs)
+# install(
+#     TARGETS LearnCMake_asm Learnplusplus #[[Brume99 Naija99 ]]
+#     EXPORT LearnCMake
+#     RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
+#     LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
+#     ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR}
+#     FILE_SET HEADERS DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/LearnCMake
+# )
+# install(
+#     EXPORT LearnCMake
+#     DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/LearnCMake
+#     NAMESPACE LearnCMake::
+# )
+# install(
+#     FILES
+#         ${CMAKE_CURRENT_BINARY_DIR}/LearnCMakeConfigVersion.cmake
+#         ${CMAKE_CURRENT_BINARY_DIR}/LearnCMakeConfig.cmake
+#     DESTINATION
+#         ${CMAKE_INSTALL_LIBDIR}/cmake/LearnCMake
+# )

@@ -5,7 +5,7 @@ target_sources(Naija99
 )
 target_link_libraries(Naija99
     PRIVATE
-        cppzmq libzmq-static
+        cppzmq
         termcolor::termcolor
         sfml-audio sfml-graphics
         sfml-network sfml-system

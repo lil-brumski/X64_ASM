@@ -3,14 +3,16 @@ add_library(Learnplusplus OBJECT)
 add_library(Learn++::Learn++ ALIAS Learnplusplus)
 target_sources(Learnplusplus
     PRIVATE
-        src/LearnCMake.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/src/LearnCMake.cpp
 
     PUBLIC
         FILE_SET HEADERS
-        BASE_DIRS
-            include
-        FILES
-            include/LearnCMake.hpp
+        BASE_DIRS include
+        FILES ${CMAKE_CURRENT_SOURCE_DIR}/include/LearnCMake.hpp
+    PUBLIC
+        FILE_SET CXX_MODULES
+        TYPE CXX_MODULES
+        FILES ${CMAKE_CURRENT_SOURCE_DIR}/src/LearnCMake.cppm
 )
 target_compile_definitions(Learnplusplus
     PUBLIC
@@ -19,3 +21,4 @@ target_compile_definitions(Learnplusplus
         LearnCMake_VERSION_MINOR="${CMAKE_PROJECT_VERSION_MINOR}"
         LearnCMake_VERSION_PATCH="${CMAKE_PROJECT_VERSION_PATCH}"
 )
+target_compile_features(Learnplusplus PUBLIC cxx_std_26)
