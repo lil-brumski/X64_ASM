@@ -27,6 +27,7 @@
 !asm/
 !src/
 !src/*
+!src/learn-esp32/ui/
 !*src/
 !src/ui/
 !include/
