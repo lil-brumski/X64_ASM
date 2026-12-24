@@ -1,0 +1,18 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>ESP32 App</title>
+  <style>
+  html, body { margin: 0; padding: 0; overflow: hidden; }
+  #canvas { display: block; width: 100vw !important; height: 100vh !important; }
+</style>
+</head>
+<body>
+  <canvas id="canvas"></canvas>
+  <script>
+    var Module = { canvas: document.getElementById('canvas') };
+  </script>
+  <script src="learn-esp32.js"></script>
+</body>
+</html>
