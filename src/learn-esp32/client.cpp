@@ -5,21 +5,19 @@
 #include <nlohmann/json.hpp>
 #include <termcolor/termcolor.hpp>
 
-using namespace std::chrono_literals;
-
 int main(){
-    httplib::Client client("http://localhost:8080/");
+    std::jthread network_thread([](std::stop_token t){
+        httplib::Server svr;
+        nlohmann::json esp = {};
 
-    while(true){
-        auto res = client.Get("/brume:esp32");
-        if(res){
-            std::print("Server status: {}. ", res->status);
-            std::println("Server message: {}", res->body);
-        }
-        else{
-            std::println("Server is offline! Try again later.");
-        }
+        svr.Get("/brume/esp32", [](const httplib::Request&, httplib::Response& res){
+            res.set_header("Access-Control-Allow-Origin", "*");
+            res.set_content("Hello, this is my ESP32 Slint App!", "text/plain");
+        });
 
-        std::this_thread::sleep_for(1.5s);
-    }
+        std::stop_callback scb(t, [&svr] { svr.stop(); });
+        svr.listen("0.0.0.0", 8080);
+    });
+
+    network_thread.request_stop();
 }

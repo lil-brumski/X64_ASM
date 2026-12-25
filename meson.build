@@ -18,13 +18,13 @@ if not is_wasm
   termcolor_dep = dependency('termcolor',
     method : 'cmake',
   )
-  json_dep = dependency('nlohmann_json',
-    version : '>=3.12.0',
-    method : 'cmake',
-  )
   httplib_dep = dependency('httplib',
     version : '>=0.72.0',
     method : 'cmake',
+  )
+  fontconfig_dep = dependency('fontconfig',
+    version : '>=2.15.0',
+    method : 'auto',
   )
   opencv_dep = dependency('opencv4', version : '>=4.6')
 endif
@@ -33,7 +33,7 @@ find_program('pkg-config')
 
 json_dep = dependency('nlohmann_json',
   version : '>=3.12.0',
-  method : 'pkg-config',
+  method : 'auto',
 )
 
 slint_dep = dependency('Slint',
@@ -43,20 +43,13 @@ slint_dep = dependency('Slint',
 )
 slint_compiler = find_program('slint-compiler', native : true)
 
-if not is_wasm
+slint_dir = get_option('cmake_prefix_path')[0]
+
   slint_lib = declare_dependency(
     dependencies: [
-      slint_dep, meson.get_compiler('cpp').find_library('slint_cpp',
-                 dirs: [slint_compiler.full_path().replace('bin/slint-compiler', 'lib'),
-                        slint_compiler.full_path().replace('bin/slint-compiler', 'lib64')], required : true)
-    ],
-  )
-else
-  slint_lib = declare_dependency(
-    dependencies: [
-      slint_dep, meson.get_compiler('cpp').find_library('slint_cpp', dirs: get_option('cmake_prefix_path')[0] / 'lib')
+      slint_dep, meson.get_compiler('cpp').find_library('slint_cpp', dirs: [slint_dir / 'lib64', slint_dir / 'lib']),
     ]
   )
-endif
+#endif
 
 subdir('src/learn-esp32')

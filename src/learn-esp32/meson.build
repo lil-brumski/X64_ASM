@@ -11,7 +11,7 @@ if not is_wasm
     executable('learn-esp32',
         sources,
         Ui,
-        dependencies: [slint_lib, json_dep, termcolor_dep, httplib_dep],
+        dependencies: [slint_lib, fontconfig_dep, json_dep, termcolor_dep, httplib_dep],
     )
     executable('learn32',
         'client.cpp',
@@ -22,5 +22,6 @@ else
         sources,
         Ui,
         dependencies: [slint_lib, json_dep],
+        link_args : ['-sFETCH']
     )
 endif

@@ -5,4 +5,24 @@ export component learn32 inherits Window {
     preferred-height: 590px;
 
     background: darkolivegreen;
+
+    in-out property <string> server_message;
+
+    VerticalLayout {
+
+        Text {
+            text: server_message;
+            horizontal-alignment: center;
+            vertical-alignment: center;
+        }
+
+        HorizontalLayout {
+            Button {
+                text: "Click to turn led ON";
+            }
+            Button {
+                text: "Click to turn led OFF";
+            }
+        }
+    }
 }
